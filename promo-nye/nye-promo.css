@@ -1,0 +1,17 @@
+/* TEMPORARY – Galeria e Vitit të Ri. Për ta hequr: fshini <link> në <head>, bllokun <!-- NYE-PROMO --> në index.html dhe dosjen promo-nye/. */
+.nye-promo{margin:2.5rem auto 2.5rem;max-width:56rem;text-align:center}
+.nye-promo__eyebrow{display:block;width:3.5rem;height:2px;margin:0 auto 1.25rem;background:linear-gradient(90deg,transparent,#b45309,transparent)}
+.nye-promo__title{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(1.6rem,4.2vw,2.5rem);line-height:1.15;letter-spacing:.04em;color:#0a2516;margin:0 0 .75rem}
+.nye-promo__subtitle{max-width:40rem;margin:0 auto 1.75rem;color:#44403c;font-size:clamp(1rem,2vw,1.125rem);line-height:1.6}
+.nye-promo__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:0;padding:0;list-style:none}
+.nye-promo__item{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:.875rem;background:#0a2516;box-shadow:0 10px 30px -12px rgba(10,37,22,.35)}
+.nye-promo__item img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .6s ease}
+.nye-promo__cta{display:inline-block;margin-top:1.75rem;padding:.85rem 2rem;border-radius:999px;background:#1e683a;color:#fff;font-weight:600;border:1px solid #2a7a42;box-shadow:0 8px 20px -8px rgba(10,37,22,.4);text-decoration:none;transition:background .3s ease,transform .3s ease}
+.nye-promo__cta:hover,.nye-promo__cta:focus-visible{background:#1b5330;transform:translateY(-2px)}
+@media (hover:hover) and (min-width:768px){
+  .nye-promo__item{transition:box-shadow .4s ease,transform .4s ease}
+  .nye-promo__item:hover{transform:translateY(-4px);box-shadow:0 18px 40px -14px rgba(10,37,22,.5)}
+  .nye-promo__item:hover img{transform:scale(1.03)}
+}
+@media (max-width:480px){.nye-promo__grid{gap:.625rem}.nye-promo__item{border-radius:.625rem}.nye-promo__cta{width:100%;box-sizing:border-box}}
+@media (prefers-reduced-motion:reduce){.nye-promo *{transition:none!important}}
