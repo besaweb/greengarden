@@ -1,17 +1,57 @@
-/* TEMPORARY – Galeria e Vitit të Ri. Për ta hequr: fshini <link> në <head>, bllokun <!-- NYE-PROMO --> në index.html dhe dosjen promo-nye/. */
-.nye-promo{margin:2.5rem auto 2.5rem;max-width:56rem;text-align:center}
-.nye-promo__eyebrow{display:block;width:3.5rem;height:2px;margin:0 auto 1.25rem;background:linear-gradient(90deg,transparent,#b45309,transparent)}
-.nye-promo__title{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(1.6rem,4.2vw,2.5rem);line-height:1.15;letter-spacing:.04em;color:#0a2516;margin:0 0 .75rem}
-.nye-promo__subtitle{max-width:40rem;margin:0 auto 1.75rem;color:#44403c;font-size:clamp(1rem,2vw,1.125rem);line-height:1.6}
-.nye-promo__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:0;padding:0;list-style:none}
-.nye-promo__item{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:.875rem;background:#0a2516;box-shadow:0 10px 30px -12px rgba(10,37,22,.35)}
+/* TEMPORARY – Galeria festive e Vitit të Ri (CSS + JS + SVG vetëm brenda .nye-promo).
+   Për ta hequr: fshini <link> dhe <script> me "NYE-PROMO" në <head>, bllokun <!-- NYE-PROMO --> në index.html dhe dosjen promo-nye/. */
+.nye-promo{--gold:#e7c36a;--gold-deep:#b8893a;--gold-soft:rgba(231,195,106,.45);
+  position:relative;isolation:isolate;overflow:hidden;margin:2.5rem auto;max-width:58rem;padding:3.25rem 1.75rem 2.5rem;text-align:center;
+  border-radius:1.25rem;color:#f5efe0;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%,rgba(251,191,36,.20),transparent 70%),
+    radial-gradient(ellipse 50% 35% at 0% 100%,rgba(217,119,6,.14),transparent 70%),
+    radial-gradient(ellipse 50% 35% at 100% 100%,rgba(217,119,6,.14),transparent 70%),
+    linear-gradient(180deg,#123a22 0%,#0a2516 100%);
+  box-shadow:0 24px 60px -24px rgba(10,37,22,.7),inset 0 0 0 1px rgba(231,195,106,.35)}
+/* kornizë e hollë e brendshme ari */
+.nye-promo::before{content:"";position:absolute;inset:10px;border:1px solid var(--gold-soft);border-radius:.9rem;pointer-events:none;z-index:0}
+/* drita të ngrohta lart */
+.nye-promo::after{content:"";position:absolute;left:8%;right:8%;top:22px;height:6px;pointer-events:none;z-index:0;opacity:.8;
+  background:radial-gradient(circle,#ffd98a 0 2px,rgba(255,217,138,.25) 3px,transparent 5px) 0 0/34px 6px repeat-x;
+  filter:drop-shadow(0 0 4px rgba(255,200,100,.7));animation:nye-twinkle 4.5s ease-in-out infinite}
+.nye-promo__snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.nye-promo__content{position:relative;z-index:1}
+.nye-promo__corner{position:absolute;width:56px;height:56px;color:var(--gold);z-index:1;pointer-events:none;opacity:.9}
+.nye-promo__corner--tl{top:14px;left:14px}
+.nye-promo__corner--tr{top:14px;right:14px;transform:scaleX(-1)}
+.nye-promo__corner--bl{bottom:14px;left:14px;transform:scaleY(-1)}
+.nye-promo__corner--br{bottom:14px;right:14px;transform:scale(-1,-1)}
+.nye-promo__sep{display:block;width:min(15rem,60%);height:18px;margin:0 auto 1.1rem;color:var(--gold)}
+.nye-promo__sep--bottom{margin:1.75rem auto 0}
+.nye-promo__title{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(1.9rem,6vw,3.5rem);line-height:1.1;letter-spacing:.06em;margin:0 0 1rem;
+  background:linear-gradient(180deg,#fff3c9 0%,#e7c36a 48%,#b8893a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 16px rgba(251,191,36,.30))}
+.nye-promo__subtitle{max-width:38rem;margin:0 auto 2rem;color:#efe7d2;font-size:clamp(1rem,2.2vw,1.2rem);line-height:1.65}
+.nye-promo__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin:0;padding:0;list-style:none}
+.nye-promo__item{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:.75rem;background:#06180e;border:1px solid var(--gold-soft);
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.65),0 0 22px -8px rgba(231,195,106,.35)}
 .nye-promo__item img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .6s ease}
-.nye-promo__cta{display:inline-block;margin-top:1.75rem;padding:.85rem 2rem;border-radius:999px;background:#1e683a;color:#fff;font-weight:600;border:1px solid #2a7a42;box-shadow:0 8px 20px -8px rgba(10,37,22,.4);text-decoration:none;transition:background .3s ease,transform .3s ease}
-.nye-promo__cta:hover,.nye-promo__cta:focus-visible{background:#1b5330;transform:translateY(-2px)}
+.nye-promo__cta{display:inline-block;margin-top:1.75rem;padding:.9rem 2.2rem;border-radius:999px;color:#0a2516;font-weight:700;text-decoration:none;
+  background:linear-gradient(180deg,#f3d98d,#d3a64c);border:1px solid #f3d98d;box-shadow:0 10px 24px -10px rgba(231,195,106,.6);transition:transform .3s ease,box-shadow .3s ease,filter .3s ease}
+.nye-promo__cta:hover,.nye-promo__cta:focus-visible{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 14px 30px -10px rgba(231,195,106,.8)}
+.nye-promo__cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes nye-twinkle{0%,100%{opacity:.45}50%{opacity:.95}}
 @media (hover:hover) and (min-width:768px){
   .nye-promo__item{transition:box-shadow .4s ease,transform .4s ease}
-  .nye-promo__item:hover{transform:translateY(-4px);box-shadow:0 18px 40px -14px rgba(10,37,22,.5)}
+  .nye-promo__item:hover{transform:translateY(-4px);box-shadow:0 20px 44px -14px rgba(0,0,0,.75),0 0 30px -6px rgba(231,195,106,.6)}
   .nye-promo__item:hover img{transform:scale(1.03)}
 }
-@media (max-width:480px){.nye-promo__grid{gap:.625rem}.nye-promo__item{border-radius:.625rem}.nye-promo__cta{width:100%;box-sizing:border-box}}
-@media (prefers-reduced-motion:reduce){.nye-promo *{transition:none!important}}
+@media (max-width:480px){
+  .nye-promo{padding:2.75rem 1rem 2rem;margin:2rem 0;border-radius:1rem}
+  .nye-promo::before{inset:7px}
+  .nye-promo__corner{width:38px;height:38px;top:9px}
+  .nye-promo__corner--tl,.nye-promo__corner--tr{top:9px}.nye-promo__corner--bl,.nye-promo__corner--br{top:auto;bottom:9px}
+  .nye-promo__corner--tl,.nye-promo__corner--bl{left:9px}.nye-promo__corner--tr,.nye-promo__corner--br{right:9px}
+  .nye-promo__grid{gap:.6rem}.nye-promo__item{border-radius:.5rem}
+  .nye-promo__cta{width:100%;box-sizing:border-box}
+}
+@media (prefers-reduced-motion:reduce){
+  .nye-promo *,.nye-promo::after{transition:none!important;animation:none!important}
+  .nye-promo__snow{display:none}
+}
